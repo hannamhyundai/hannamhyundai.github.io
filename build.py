@@ -538,10 +538,6 @@ def main():
     if os.path.isdir(vdir):
         for name in os.listdir(vdir):
             shutil.copy(os.path.join(vdir, name), os.path.join(OUT, name))
-    # 광고 안내 페이지 등 정적 페이지는 static/ 아래 폴더째 사이트 맨 위에 그대로 올린다(사이트맵·목록에는 싣지 않음).
-    sdir = os.path.join(HERE, "static")
-    if os.path.isdir(sdir):
-        shutil.copytree(sdir, OUT, dirs_exist_ok=True)
     print(f"pages={len(pages)} deals={len(hannam)} permits={len(hn_permits)}/{len(res_permits)}")
 
 
